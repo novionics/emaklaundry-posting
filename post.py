@@ -92,6 +92,8 @@ def buat_wadah(api, akun, akar, jenis, gambar, url_dasar, jeda):
     for _ in range(30):
         status = api("GET", wadah, {"fields": kolom})[kolom]
         if status == "FINISHED":
+            if jenis == "threads":
+                time.sleep(jeda * 3)  # Meta: publishing too soon fails with "Media Not Found"
             return wadah
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"gambar {gambar} ditolak: {status}")
