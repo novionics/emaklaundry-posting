@@ -14,6 +14,11 @@ on:
         type: string
         default: ""
 
+      tes_threads:
+        description: "Terbitkan satu postingan Threads sekarang, mis. media/feed/01-lepas-beban.jpg"
+        type: string
+        default: ""
+
 permissions:
   contents: write
 
@@ -33,9 +38,12 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           UJI: ${{ inputs.uji }}
           TES_STORY: ${{ inputs.tes_story }}
+          TES_THREADS: ${{ inputs.tes_threads }}
         run: |
           if [ -n "$TES_STORY" ]; then
             python3 post.py --tes-story "$TES_STORY"
+          elif [ -n "$TES_THREADS" ]; then
+            python3 post.py --tes-threads "$TES_THREADS"
           elif [ "$UJI" = "true" ]; then
             python3 post.py --uji
           else

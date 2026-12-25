@@ -149,6 +149,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--uji", action="store_true", help="hanya tampilkan yang akan diposting")
     p.add_argument("--tes-story", metavar="GAMBAR", help="terbitkan satu Story sekarang juga")
+    p.add_argument("--tes-threads", metavar="GAMBAR", help="terbitkan satu postingan Threads sekarang juga")
     opsi = p.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -160,14 +161,17 @@ def main():
         if akun and token and repo:
             apis[platform] = (buat_api(token, dasar), akun)
 
-    if opsi.tes_story:
-        if "ig" not in apis:
-            sys.exit("IG_USER_ID atau IG_TOKEN belum diisi")
-        api, akun = apis["ig"]
-        wadah = buat_wadah(api, akun, AKAR, "story", opsi.tes_story, url_dasar, 10)
-        api("POST", f"{akun}/media_publish", {"creation_id": wadah})
-        print("Story tes terbit:", opsi.tes_story)
-        return
+    for jenis, platform, terbitkan, gambar in (
+            ("story", "ig", "media_publish", opsi.tes_story),
+            ("threads", "threads", "threads_publish", opsi.tes_threads)):
+        if gambar:
+            if platform not in apis:
+                sys.exit(f"Token {platform} belum diisi")
+            api, akun = apis[platform]
+            wadah = buat_wadah(api, akun, AKAR, jenis, gambar, url_dasar, 10)
+            api("POST", f"{akun}/{terbitkan}", {"creation_id": wadah})
+            print(f"Tes {jenis} terbit:", gambar)
+            return
     sys.exit(1 if jalankan(AKAR, datetime.now(WIB), apis, url_dasar, uji=opsi.uji) else 0)
 
 
