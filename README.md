@@ -1,9 +1,9 @@
-# Posting otomatis Instagram dan Threads
+# Posting otomatis Instagram, Threads, dan Facebook
 
 GitHub Actions menjalankan `post.py` tiap 30 menit dan memposting baris `jadwal.csv` yang sudah waktunya.
 
 ## Mengubah jadwal
-Ubah `jadwal.csv` (tanggal, jam WIB, `feed`, `story`, atau `threads`, gambar), lalu kirim ke GitHub.
+Ubah `jadwal.csv` (tanggal, jam WIB, `feed`, `story`, `threads`, atau `facebook`, gambar), lalu kirim ke GitHub.
 Caption Feed dan Threads diambil dari file `.txt` di samping gambar.
 
 Gambar baru: taruh di `../../hasil/`, jalankan `py -3.14 siapkan.py`, lalu tambahkan barisnya di `jadwal.csv`.
@@ -17,7 +17,7 @@ Gambar baru: taruh di `../../hasil/`, jalankan `py -3.14 siapkan.py`, lalu tamba
 
 ## Pemasangan sekali saja
 1. Ubah @emaklaundry12 ke akun Bisnis, lalu tautkan ke Halaman Facebook Emak Laundry.
-2. Di developers.facebook.com, buat aplikasi dengan izin `instagram_basic`, `instagram_content_publish`, `pages_read_engagement`, `pages_show_list`.
+2. Di developers.facebook.com, buat aplikasi dengan izin `instagram_basic`, `instagram_content_publish`, `pages_read_engagement`, `pages_show_list`, `pages_manage_posts` (untuk Halaman Facebook).
 3. Ambil token Halaman yang berumur panjang dan ID akun Instagram.
 4. Di repo GitHub: Settings, Secrets and variables, Actions. Tambahkan `IG_USER_ID` dan `IG_TOKEN`.
 5. Tab Actions, `posting`, Run workflow: centang `uji` dulu, lalu coba `tes_story` dengan satu gambar.

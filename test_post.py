@@ -128,5 +128,15 @@ class TesThreads(Dasar):
         self.assertIn("777/threads_publish", [p[1] for p in th.panggilan])
 
 
+class TesFacebook(Dasar):
+    def test_foto_halaman_dengan_caption(self):
+        self.jadwal("tanggal,jam,jenis,gambar\n2026-12-28,10:00,facebook,media/a.jpg\n")
+        fb = ApiPalsu()
+        hasil = post.jalankan(self.akar, waktu("2026-12-28 10:05"), {"fb": (fb, "555")}, "https://r", jeda=0)
+        self.assertEqual(hasil, 0)
+        self.assertEqual(fb.panggilan, [("POST", "555/photos", {
+            "url": "https://r/media/a.jpg", "caption": "Halo\n#tag"})])
+
+
 if __name__ == "__main__":
     unittest.main()

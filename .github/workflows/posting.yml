@@ -19,6 +19,11 @@ on:
         type: string
         default: ""
 
+      tes_facebook:
+        description: "Terbitkan satu foto ke Halaman Facebook sekarang, mis. media/feed/01-lepas-beban.jpg"
+        type: string
+        default: ""
+
 permissions:
   contents: write
 
@@ -34,16 +39,20 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           UJI: ${{ inputs.uji }}
           TES_STORY: ${{ inputs.tes_story }}
           TES_THREADS: ${{ inputs.tes_threads }}
+          TES_FACEBOOK: ${{ inputs.tes_facebook }}
         run: |
           if [ -n "$TES_STORY" ]; then
             python3 post.py --tes-story "$TES_STORY"
           elif [ -n "$TES_THREADS" ]; then
             python3 post.py --tes-threads "$TES_THREADS"
+          elif [ -n "$TES_FACEBOOK" ]; then
+            python3 post.py --tes-facebook "$TES_FACEBOOK"
           elif [ "$UJI" = "true" ]; then
             python3 post.py --uji
           else

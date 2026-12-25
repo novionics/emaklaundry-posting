@@ -75,7 +75,8 @@ def main():
     pilih = daftar[int(input("Nomor yang dipakai: ")) - 1]
     simpan("IG_USER_ID", pilih["instagram_business_account"]["id"])
     simpan("IG_TOKEN", pilih["access_token"])
-    print("Selesai. IG_USER_ID dan IG_TOKEN tersimpan di GitHub.")
+    simpan("FB_PAGE_ID", pilih["id"])
+    print("Selesai. IG_USER_ID, IG_TOKEN, dan FB_PAGE_ID tersimpan di GitHub.")
 
 
 if __name__ == "__main__":

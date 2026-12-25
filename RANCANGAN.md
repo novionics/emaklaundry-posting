@@ -20,3 +20,7 @@
 ## Tambahan Threads (disetujui 26 Desember 2026)
 - Jenis `threads`: 14 gambar Feed (hari dan jam sama) dan ucapan hari besar pukul 07.00. Story biasa tidak ikut.
 - Token berlaku 60 hari; diperpanjang mingguan oleh `perpanjang.py` lewat secret `GH_PAT`.
+
+## Tambahan Halaman Facebook (disetujui 26 Desember 2026)
+- Jenis `facebook`: foto Halaman untuk gambar Feed dan ucapan hari besar. Story biasa tidak ikut.
+- Memakai `IG_TOKEN` (token Halaman) dan secret `FB_PAGE_ID`; izin tambahan `pages_manage_posts`.
