@@ -49,6 +49,14 @@ HARI_BESAR = [
     ("2027-12-26", "27-rajab-isra-mikraj", "perkiraan hijriah"),
 ]
 
+# Stories tied to a moment: posted once on their date, never part of the rotation
+MOMEN = [
+    ("2027-02-01", "12-menjelang-ramadan", "perkiraan hijriah"),
+    ("2027-03-01", "13-menjelang-lebaran", "perkiraan hijriah"),
+    ("2027-03-16", "14-pulang-mudik", "perkiraan hijriah"),
+    ("2027-07-12", "15-masuk-sekolah", "cek kalender sekolah"),
+]
+
 
 def salin(folder, tujuan):
     keluar = AKAR / "media" / tujuan
@@ -78,6 +86,8 @@ def main():
     feed = salin("feed", "feed")
     story = salin("story", "story")
     salin("hari-besar/story", "hari-besar")
+    momen = {f"media/story/{nama}.jpg" for _, nama, _ in MOMEN}
+    story = [g for g in story if g not in momen]
 
     jadwal = AKAR / "jadwal.csv"
     if jadwal.exists() and "--timpa" not in sys.argv:
@@ -87,6 +97,7 @@ def main():
     baris += [(t.isoformat(), "10:00", "story", story[i % len(story)], "")
               for i, t in enumerate(hari(MULAI, {1, 3, 5}))]
     baris += [(t.isoformat(), "10:00", "threads", g, "") for t, g in zip(hari(MULAI, {0, 2, 4}), feed)]
+    baris += [(t, "10:00", "story", f"media/story/{n}.jpg", c) for t, n, c in MOMEN]
     for tanggal, nama, catatan in HARI_BESAR:
         gambar = f"media/hari-besar/{nama}.jpg"
         if not (AKAR / gambar).is_file():
