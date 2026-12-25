@@ -1,0 +1,55 @@
+name: posting
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      uji:
+        description: "Hanya tampilkan yang akan diposting"
+        type: boolean
+        default: true
+      tes_story:
+        description: "Terbitkan satu Story sekarang, mis. media/story/02-poster.jpg"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: posting
+
+jobs:
+  posting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posting
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          UJI: ${{ inputs.uji }}
+          TES_STORY: ${{ inputs.tes_story }}
+        run: |
+          if [ -n "$TES_STORY" ]; then
+            python3 post.py --tes-story "$TES_STORY"
+          elif [ "$UJI" = "true" ]; then
+            python3 post.py --uji
+          else
+            python3 post.py
+          fi
+      - name: Simpan catatan
+        if: always()
+        run: |
+          [ -f terkirim.json ] || exit 0
+          git add terkirim.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -m "catat posting"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
