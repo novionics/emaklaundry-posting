@@ -31,3 +31,6 @@ Token jangan ditulis di file mana pun atau dikirim lewat chat.
 
 ## Tes skrip
 `py -3.14 -m unittest`
+
+## Pemicu cadangan
+`pemicu/` adalah Cloudflare Worker yang menjalankan workflow `posting` tiap 30 menit. Secret `GH_TOKEN`: fine-grained token untuk repo ini, izin **Actions: Read and write**. Pasang: `wrangler deploy` lalu `wrangler secret put GH_TOKEN` di folder `pemicu/`.

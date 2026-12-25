@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # a queued run must see the latest terkirim.json
       - name: Posting
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
