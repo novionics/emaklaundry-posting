@@ -86,11 +86,13 @@ def main():
     baris = [(t.isoformat(), "10:00", "feed", g, "") for t, g in zip(hari(MULAI, {0, 2, 4}), feed)]
     baris += [(t.isoformat(), "10:00", "story", story[i % len(story)], "")
               for i, t in enumerate(hari(MULAI, {1, 3, 5}))]
+    baris += [(t.isoformat(), "10:00", "threads", g, "") for t, g in zip(hari(MULAI, {0, 2, 4}), feed)]
     for tanggal, nama, catatan in HARI_BESAR:
         gambar = f"media/hari-besar/{nama}.jpg"
         if not (AKAR / gambar).is_file():
             sys.exit(f"Gambar hari besar tidak ada: {gambar}")
         baris.append((tanggal, "07:00", "story", gambar, catatan))
+        baris.append((tanggal, "07:00", "threads", gambar, catatan))
     with jadwal.open("w", newline="", encoding="utf-8-sig") as f:
         tulis = csv.writer(f)
         tulis.writerow(["tanggal", "jam", "jenis", "gambar", "catatan"])

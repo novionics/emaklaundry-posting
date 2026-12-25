@@ -16,3 +16,7 @@
 - Gagal setelah perintah terbit dikirim: dicatat `cek`, tidak diulang otomatis (mencegah posting ganda).
 - `siapkan.py`: dijalankan di laptop, PNG ke JPEG dan membuat jadwal awal.
 - Jadwal awal: Feed Senin/Rabu/Jumat 10.00; Story biasa Selasa/Kamis/Sabtu 10.00 sampai akhir 2027; Story hari besar hari H 07.00.
+
+## Tambahan Threads (disetujui 26 Desember 2026)
+- Jenis `threads`: 14 gambar Feed (hari dan jam sama) dan ucapan hari besar pukul 07.00. Story biasa tidak ikut.
+- Token berlaku 60 hari; diperpanjang mingguan oleh `perpanjang.py` lewat secret `GH_PAT`.

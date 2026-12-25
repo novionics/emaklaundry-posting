@@ -1,10 +1,10 @@
-# Posting otomatis Instagram
+# Posting otomatis Instagram dan Threads
 
 GitHub Actions menjalankan `post.py` tiap 30 menit dan memposting baris `jadwal.csv` yang sudah waktunya.
 
 ## Mengubah jadwal
-Ubah `jadwal.csv` (tanggal, jam WIB, `feed` atau `story`, gambar), lalu kirim ke GitHub.
-Caption Feed diambil dari file `.txt` di samping gambar.
+Ubah `jadwal.csv` (tanggal, jam WIB, `feed`, `story`, atau `threads`, gambar), lalu kirim ke GitHub.
+Caption Feed dan Threads diambil dari file `.txt` di samping gambar.
 
 Gambar baru: taruh di `../../hasil/`, jalankan `py -3.14 siapkan.py`, lalu tambahkan barisnya di `jadwal.csv`.
 
@@ -21,6 +21,11 @@ Gambar baru: taruh di `../../hasil/`, jalankan `py -3.14 siapkan.py`, lalu tamba
 3. Ambil token Halaman yang berumur panjang dan ID akun Instagram.
 4. Di repo GitHub: Settings, Secrets and variables, Actions. Tambahkan `IG_USER_ID` dan `IG_TOKEN`.
 5. Tab Actions, `posting`, Run workflow: centang `uji` dulu, lalu coba `tes_story` dengan satu gambar.
+
+## Threads
+1. Tambahkan kasus penggunaan Threads, lalu undang akun Threads sebagai **Threads Tester** (App roles, Roles) dan terima undangannya di Threads: Pengaturan, Akun, Izin situs web. Profil harus publik.
+2. Buat token di User Token Generator (izin `threads_basic`, `threads_content_publish`), lalu jalankan `py -3.14 ambil_token.py threads`.
+3. Buat fine-grained token GitHub untuk repo ini saja, izin **Secrets: Read and write**, simpan sebagai secret `GH_PAT`. Workflow `perpanjang-threads` memakainya tiap Senin.
 
 Token jangan ditulis di file mana pun atau dikirim lewat chat.
 

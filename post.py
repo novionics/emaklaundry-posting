@@ -15,6 +15,7 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parent
 API = "https://graph.facebook.com/v27.0"
+API_THREADS = "https://graph.threads.com/v1.0"
 WIB = timezone(timedelta(hours=7))
 BATAS_TELAT = timedelta(hours=12)
 
@@ -40,10 +41,12 @@ def baca_jadwal(akar):
             continue
         jenis = baris["jenis"].strip().lower()
         gambar = baris["gambar"].strip()
-        if jenis not in ("feed", "story"):
-            raise ValueError(f"jadwal.csv baris {nomor}: jenis harus feed atau story, bukan {jenis!r}")
+        if jenis not in ("feed", "story", "threads"):
+            raise ValueError(f"jadwal.csv baris {nomor}: jenis harus feed, story, atau threads, bukan {jenis!r}")
         if not (akar / gambar).is_file():
             raise ValueError(f"jadwal.csv baris {nomor}: gambar tidak ada: {gambar}")
+        if jenis != "story" and not (akar / gambar).with_suffix(".txt").is_file():
+            raise ValueError(f"jadwal.csv baris {nomor}: caption .txt tidak ada untuk {gambar}")
         waktu = baca_waktu(baris["tanggal"], baris["jam"])
         hasil.append({
             "id": f"{waktu:%Y-%m-%d %H:%M}|{jenis}|{gambar}",
@@ -54,9 +57,9 @@ def baca_jadwal(akar):
     return sorted(hasil, key=lambda b: b["waktu"])
 
 
-def buat_api(token):
+def buat_api(token, dasar=API):
     def panggil(metode, path, data):
-        url = f"{API}/{path}"
+        url = f"{dasar}/{path}"
         isi = None
         if metode == "GET":
             url += "?" + urllib.parse.urlencode(data)
@@ -74,25 +77,29 @@ def buat_api(token):
     return panggil
 
 
-def buat_wadah(api, ig_id, akar, jenis, gambar, url_dasar, jeda):
+def buat_wadah(api, akun, akar, jenis, gambar, url_dasar, jeda):
     data = {"image_url": f"{url_dasar}/{urllib.parse.quote(gambar)}"}
     if jenis == "story":
         data["media_type"] = "STORIES"
     else:
-        keterangan = (akar / gambar).with_suffix(".txt")
-        data["caption"] = keterangan.read_text(encoding="utf-8-sig").strip()
-    wadah = api("POST", f"{ig_id}/media", data)["id"]
+        keterangan = (akar / gambar).with_suffix(".txt").read_text(encoding="utf-8-sig").strip()
+        if jenis == "threads":
+            data = {"media_type": "IMAGE", **data, "text": keterangan}
+        else:
+            data["caption"] = keterangan
+    tujuan, kolom = ("threads", "status") if jenis == "threads" else ("media", "status_code")
+    wadah = api("POST", f"{akun}/{tujuan}", data)["id"]
     for _ in range(30):
-        status = api("GET", wadah, {"fields": "status_code"})["status_code"]
+        status = api("GET", wadah, {"fields": kolom})[kolom]
         if status == "FINISHED":
             return wadah
         if status in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram menolak gambar {gambar}: {status}")
+            raise RuntimeError(f"gambar {gambar} ditolak: {status}")
         time.sleep(jeda)
-    raise RuntimeError(f"gambar {gambar} belum selesai diproses Instagram")
+    raise RuntimeError(f"gambar {gambar} belum selesai diproses")
 
 
-def jalankan(akar, sekarang, api, ig_id, url_dasar, uji=False, jeda=10):
+def jalankan(akar, sekarang, apis, url_dasar, uji=False, jeda=10):
     """Return the number of failed or missed rows."""
     berkas = akar / "terkirim.json"
     catatan = json.loads(berkas.read_text(encoding="utf-8")) if berkas.exists() else {}
@@ -113,14 +120,21 @@ def jalankan(akar, sekarang, api, ig_id, url_dasar, uji=False, jeda=10):
             catat(baris["id"], "terlewat", "")
             masalah += 1
             continue
+        platform = "threads" if baris["jenis"] == "threads" else "ig"
+        if platform not in apis:  # not recorded, so it still goes out if set up in time
+            print("BELUM DISIAPKAN:", baris["id"])
+            masalah += 1
+            continue
+        api, akun = apis[platform]
         try:
-            wadah = buat_wadah(api, ig_id, akar, baris["jenis"], baris["gambar"], url_dasar, jeda)
+            wadah = buat_wadah(api, akun, akar, baris["jenis"], baris["gambar"], url_dasar, jeda)
         except Exception as galat:  # nothing published yet, safe to retry next run
             print("GAGAL:", baris["id"], galat)
             masalah += 1
             continue
         try:
-            terbit = api("POST", f"{ig_id}/media_publish", {"creation_id": wadah})["id"]
+            tujuan = "threads_publish" if platform == "threads" else "media_publish"
+            terbit = api("POST", f"{akun}/{tujuan}", {"creation_id": wadah})["id"]
         except Exception as galat:  # may or may not be live, never retry automatically
             print("PERIKSA DI INSTAGRAM:", baris["id"], galat)
             catat(baris["id"], "cek", str(galat))
@@ -137,24 +151,24 @@ def main():
     p.add_argument("--tes-story", metavar="GAMBAR", help="terbitkan satu Story sekarang juga")
     opsi = p.parse_args()
 
-    ig_id = os.environ.get("IG_USER_ID", "")
-    token = os.environ.get("IG_TOKEN", "")
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     url_dasar = f"https://raw.githubusercontent.com/{repo}/{os.environ.get('GITHUB_REF_NAME', 'main')}"
-    if not opsi.uji and not (ig_id and token and repo):
-        # stay quiet until something is actually due, so setup does not send an email every run
-        if not opsi.tes_story and all(b["waktu"] > datetime.now(WIB) for b in baca_jadwal(AKAR)):
-            print("Token belum diisi, belum ada yang jatuh tempo")
-            return
-        sys.exit("IG_USER_ID, IG_TOKEN, atau GITHUB_REPOSITORY belum diisi")
-    api = buat_api(token)
+    apis = {}
+    for platform, dasar, awalan, kunci_id in (
+            ("ig", API, "IG", "IG_USER_ID"), ("threads", API_THREADS, "THREADS", "THREADS_USER_ID")):
+        akun, token = os.environ.get(kunci_id, ""), os.environ.get(f"{awalan}_TOKEN", "")
+        if akun and token and repo:
+            apis[platform] = (buat_api(token, dasar), akun)
 
     if opsi.tes_story:
-        wadah = buat_wadah(api, ig_id, AKAR, "story", opsi.tes_story, url_dasar, 10)
-        api("POST", f"{ig_id}/media_publish", {"creation_id": wadah})
+        if "ig" not in apis:
+            sys.exit("IG_USER_ID atau IG_TOKEN belum diisi")
+        api, akun = apis["ig"]
+        wadah = buat_wadah(api, akun, AKAR, "story", opsi.tes_story, url_dasar, 10)
+        api("POST", f"{akun}/media_publish", {"creation_id": wadah})
         print("Story tes terbit:", opsi.tes_story)
         return
-    sys.exit(1 if jalankan(AKAR, datetime.now(WIB), api, ig_id, url_dasar, uji=opsi.uji) else 0)
+    sys.exit(1 if jalankan(AKAR, datetime.now(WIB), apis, url_dasar, uji=opsi.uji) else 0)
 
 
 if __name__ == "__main__":

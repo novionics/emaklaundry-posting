@@ -20,7 +20,7 @@ class ApiPalsu:
         if self.gagal_di and path.endswith(self.gagal_di):
             raise RuntimeError("gagal buatan")
         if metode == "GET":
-            return {"status_code": "FINISHED"}
+            return {"status_code": "FINISHED", "status": "FINISHED"}
         return {"id": "99"}
 
 
@@ -37,7 +37,7 @@ class Dasar(unittest.TestCase):
         (self.akar / "jadwal.csv").write_text(isi, encoding="utf-8-sig")
 
     def jalan(self, sekarang, api):
-        return post.jalankan(self.akar, waktu(sekarang), api, "123", "https://contoh/repo")
+        return post.jalankan(self.akar, waktu(sekarang), {"ig": (api, "123")}, "https://contoh/repo")
 
 
 class TesBaca(Dasar):
@@ -101,6 +101,31 @@ class TesJalan(Dasar):
         api = ApiPalsu()
         self.jalan("2026-12-28 10:35", api)
         self.assertEqual(api.panggilan, [])
+
+
+class TesThreads(Dasar):
+    def setUp(self):
+        super().setUp()
+        self.jadwal("tanggal,jam,jenis,gambar\n2026-12-28,10:00,threads,media/a.jpg\n"
+                    "2026-12-28,10:00,feed,media/a.jpg\n")
+
+    def test_terbit_lewat_api_threads(self):
+        ig, th = ApiPalsu(), ApiPalsu()
+        apis = {"ig": (ig, "123"), "threads": (th, "777")}
+        self.assertEqual(post.jalankan(self.akar, waktu("2026-12-28 10:05"), apis, "https://r", jeda=0), 0)
+        self.assertEqual(th.panggilan[0], ("POST", "777/threads", {
+            "media_type": "IMAGE", "image_url": "https://r/media/a.jpg", "text": "Halo\n#tag"}))
+        self.assertEqual(th.panggilan[-1], ("POST", "777/threads_publish", {"creation_id": "99"}))
+        self.assertIn("123/media_publish", [p[1] for p in ig.panggilan])
+
+    def test_threads_belum_disiapkan_tidak_menghambat_instagram(self):
+        ig = ApiPalsu()
+        self.assertEqual(self.jalan("2026-12-28 10:05", ig), 1)
+        self.assertIn("123/media_publish", [p[1] for p in ig.panggilan])
+        th = ApiPalsu()
+        apis = {"ig": (ig, "123"), "threads": (th, "777")}
+        post.jalankan(self.akar, waktu("2026-12-28 10:35"), apis, "https://r", jeda=0)
+        self.assertIn("777/threads_publish", [p[1] for p in th.panggilan])
 
 
 if __name__ == "__main__":
