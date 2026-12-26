@@ -17,25 +17,25 @@ HASIL = AKAR.parents[1] / "hasil"
 MULAI = date(2026, 12, 28)  # first Monday of the schedule
 SAMPAI = date(2027, 12, 31)
 
-# Dates from catatan/rencana-hari-besar-2027.md. Islamic dates are estimates.
+# Dates from catatan/rencana-hari-besar-2027.md. Islamic dates follow KHGT Muhammadiyah.
 HARI_BESAR = [
     ("2027-01-01", "01-januari-tahun-baru", ""),
-    ("2027-01-05", "27-rajab-isra-mikraj", "perkiraan hijriah"),
-    ("2027-01-24", "15-syaban-nisfu-syaban", "perkiraan hijriah"),
-    ("2027-02-08", "01-ramadan-marhaban", "perkiraan hijriah"),
-    ("2027-02-24", "17-ramadan-nuzulul-quran", "perkiraan hijriah"),
-    ("2027-03-10", "01-syawal-idulfitri", "perkiraan hijriah"),
+    ("2027-01-05", "27-rajab-isra-mikraj", "KHGT Muhammadiyah"),
+    ("2027-01-23", "15-syaban-nisfu-syaban", "KHGT Muhammadiyah"),
+    ("2027-02-08", "01-ramadan-marhaban", "KHGT Muhammadiyah"),
+    ("2027-02-24", "17-ramadan-nuzulul-quran", "KHGT Muhammadiyah"),
+    ("2027-03-09", "01-syawal-idulfitri", "KHGT Muhammadiyah"),
     ("2027-04-21", "21-april-hari-kartini", ""),
     ("2027-05-01", "01-mei-hari-buruh", ""),
     ("2027-05-02", "02-mei-hari-pendidikan", ""),
-    ("2027-05-16", "09-zulhijah-arafah", "perkiraan hijriah"),
-    ("2027-05-17", "10-zulhijah-iduladha", "perkiraan hijriah"),
+    ("2027-05-15", "09-zulhijah-arafah", "KHGT Muhammadiyah"),
+    ("2027-05-16", "10-zulhijah-iduladha", "KHGT Muhammadiyah"),
     ("2027-05-20", "20-mei-kebangkitan-nasional", ""),
     ("2027-06-01", "01-juni-hari-lahir-pancasila", ""),
-    ("2027-06-06", "01-muharam-tahun-baru-islam", "perkiraan hijriah"),
-    ("2027-06-15", "10-muharam-asyura", "perkiraan hijriah"),
+    ("2027-06-06", "01-muharam-tahun-baru-islam", "KHGT Muhammadiyah"),
+    ("2027-06-15", "10-muharam-asyura", "KHGT Muhammadiyah"),
     ("2027-07-23", "23-juli-hari-anak", ""),
-    ("2027-08-15", "12-rabiulawal-maulid-nabi", "perkiraan hijriah"),
+    ("2027-08-14", "12-rabiulawal-maulid-nabi", "KHGT Muhammadiyah"),
     ("2027-08-17", "17-agustus-kemerdekaan", ""),
     ("2027-09-04", "04-september-hari-pelanggan", ""),
     ("2027-10-01", "01-oktober-kesaktian-pancasila", ""),
@@ -46,14 +46,14 @@ HARI_BESAR = [
     ("2027-11-12", "12-november-hari-ayah", ""),
     ("2027-11-25", "25-november-hari-guru", ""),
     ("2027-12-22", "22-desember-hari-ibu", ""),
-    ("2027-12-26", "27-rajab-isra-mikraj", "perkiraan hijriah"),
+    ("2027-12-25", "27-rajab-isra-mikraj", "KHGT Muhammadiyah"),
 ]
 
 # Stories tied to a moment: posted once on their date, never part of the rotation
 MOMEN = [
-    ("2027-02-01", "12-menjelang-ramadan", "perkiraan hijriah"),
-    ("2027-03-01", "13-menjelang-lebaran", "perkiraan hijriah"),
-    ("2027-03-16", "14-pulang-mudik", "perkiraan hijriah"),
+    ("2027-02-01", "12-menjelang-ramadan", "KHGT Muhammadiyah"),
+    ("2027-03-01", "13-menjelang-lebaran", "KHGT Muhammadiyah"),
+    ("2027-03-16", "14-pulang-mudik", "KHGT Muhammadiyah"),
     ("2027-07-12", "15-masuk-sekolah", "cek kalender sekolah"),
 ]
 
