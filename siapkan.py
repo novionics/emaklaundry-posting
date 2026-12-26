@@ -106,6 +106,8 @@ def main():
         baris.append((tanggal, "07:00", "story", gambar, catatan))
         baris.append((tanggal, "07:00", "threads", gambar, catatan))
         baris.append((tanggal, "07:00", "facebook", gambar, catatan))
+    # every Instagram Story also goes to the Facebook Page
+    baris += [(t, j, "fbstory", g, c) for t, j, jenis, g, c in baris if jenis == "story"]
     with jadwal.open("w", newline="", encoding="utf-8-sig") as f:
         tulis = csv.writer(f)
         tulis.writerow(["tanggal", "jam", "jenis", "gambar", "catatan"])
