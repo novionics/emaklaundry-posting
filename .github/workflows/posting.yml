@@ -24,6 +24,11 @@ on:
         type: string
         default: ""
 
+      tes_fbstory:
+        description: "Terbitkan satu Story Halaman Facebook sekarang, mis. media/story/02-poster.jpg"
+        type: string
+        default: ""
+
 permissions:
   contents: write
 
@@ -48,6 +53,7 @@ jobs:
           TES_STORY: ${{ inputs.tes_story }}
           TES_THREADS: ${{ inputs.tes_threads }}
           TES_FACEBOOK: ${{ inputs.tes_facebook }}
+          TES_FBSTORY: ${{ inputs.tes_fbstory }}
         run: |
           if [ -n "$TES_STORY" ]; then
             python3 post.py --tes-story "$TES_STORY"
@@ -55,6 +61,8 @@ jobs:
             python3 post.py --tes-threads "$TES_THREADS"
           elif [ -n "$TES_FACEBOOK" ]; then
             python3 post.py --tes-facebook "$TES_FACEBOOK"
+          elif [ -n "$TES_FBSTORY" ]; then
+            python3 post.py --tes-fbstory "$TES_FBSTORY"
           elif [ "$UJI" = "true" ]; then
             python3 post.py --uji
           else

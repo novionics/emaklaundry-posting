@@ -137,6 +137,23 @@ class TesFacebook(Dasar):
         self.assertEqual(fb.panggilan, [("POST", "555/photos", {
             "url": "https://r/media/a.jpg", "caption": "Halo\n#tag"})])
 
+    def test_story_halaman_dua_langkah(self):
+        (self.akar / "media/a.txt").unlink()  # Stories carry no caption
+        self.jadwal("tanggal,jam,jenis,gambar\n2026-12-28,10:00,fbstory,media/a.jpg\n")
+
+        class Api(ApiPalsu):
+            def __call__(self, metode, path, data):
+                jawaban = super().__call__(metode, path, data)
+                return {"success": True, "post_id": "77"} if path.endswith("/photo_stories") else jawaban
+
+        fb = Api()
+        hasil = post.jalankan(self.akar, waktu("2026-12-28 10:05"), {"fb": (fb, "555")}, "https://r", jeda=0)
+        self.assertEqual(hasil, 0)
+        self.assertEqual(fb.panggilan, [
+            ("POST", "555/photos", {"url": "https://r/media/a.jpg", "published": "false"}),
+            ("POST", "555/photo_stories", {"photo_id": "99"})])
+        self.assertIn('"keterangan": "77"', (self.akar / "terkirim.json").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

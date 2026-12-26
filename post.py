@@ -41,11 +41,11 @@ def baca_jadwal(akar):
             continue
         jenis = baris["jenis"].strip().lower()
         gambar = baris["gambar"].strip()
-        if jenis not in ("feed", "story", "threads", "facebook"):
-            raise ValueError(f"jadwal.csv baris {nomor}: jenis harus feed, story, threads, atau facebook, bukan {jenis!r}")
+        if jenis not in ("feed", "story", "threads", "facebook", "fbstory"):
+            raise ValueError(f"jadwal.csv baris {nomor}: jenis harus feed, story, threads, facebook, atau fbstory, bukan {jenis!r}")
         if not (akar / gambar).is_file():
             raise ValueError(f"jadwal.csv baris {nomor}: gambar tidak ada: {gambar}")
-        if jenis != "story" and not (akar / gambar).with_suffix(".txt").is_file():
+        if jenis not in ("story", "fbstory") and not (akar / gambar).with_suffix(".txt").is_file():
             raise ValueError(f"jadwal.csv baris {nomor}: caption .txt tidak ada untuk {gambar}")
         waktu = baca_waktu(baris["tanggal"], baris["jam"])
         hasil.append({
@@ -106,6 +106,10 @@ def siapkan_terbit(api, akun, akar, jenis, gambar, url_dasar, jeda):
     if jenis == "facebook":  # Page photos need no container
         keterangan = (akar / gambar).with_suffix(".txt").read_text(encoding="utf-8-sig").strip()
         return f"{akun}/photos", {"url": f"{url_dasar}/{urllib.parse.quote(gambar)}", "caption": keterangan}
+    if jenis == "fbstory":  # upload unpublished, then turn that photo into a Story
+        foto = api("POST", f"{akun}/photos", {
+            "url": f"{url_dasar}/{urllib.parse.quote(gambar)}", "published": "false"})["id"]
+        return f"{akun}/photo_stories", {"photo_id": foto}
     wadah = buat_wadah(api, akun, akar, jenis, gambar, url_dasar, jeda)
     tujuan = "threads_publish" if jenis == "threads" else "media_publish"
     return f"{akun}/{tujuan}", {"creation_id": wadah}
@@ -132,7 +136,7 @@ def jalankan(akar, sekarang, apis, url_dasar, uji=False, jeda=10):
             catat(baris["id"], "terlewat", "")
             masalah += 1
             continue
-        platform = {"threads": "threads", "facebook": "fb"}.get(baris["jenis"], "ig")
+        platform = {"threads": "threads", "facebook": "fb", "fbstory": "fb"}.get(baris["jenis"], "ig")
         if platform not in apis:  # not recorded, so it still goes out if set up in time
             print("BELUM DISIAPKAN:", baris["id"])
             masalah += 1
@@ -145,7 +149,8 @@ def jalankan(akar, sekarang, apis, url_dasar, uji=False, jeda=10):
             masalah += 1
             continue
         try:
-            terbit = api("POST", path, data)["id"]
+            jawaban = api("POST", path, data)
+            terbit = jawaban.get("post_id") or jawaban["id"]  # Page Stories answer with post_id
         except Exception as galat:  # may or may not be live, never retry automatically
             print("PERIKSA DI AKUN:", baris["id"], galat)
             catat(baris["id"], "cek", str(galat))
@@ -162,6 +167,7 @@ def main():
     p.add_argument("--tes-story", metavar="GAMBAR", help="terbitkan satu Story sekarang juga")
     p.add_argument("--tes-threads", metavar="GAMBAR", help="terbitkan satu postingan Threads sekarang juga")
     p.add_argument("--tes-facebook", metavar="GAMBAR", help="terbitkan satu foto ke Halaman sekarang juga")
+    p.add_argument("--tes-fbstory", metavar="GAMBAR", help="terbitkan satu Story Halaman Facebook sekarang juga")
     opsi = p.parse_args()
 
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -176,7 +182,7 @@ def main():
 
     for jenis, platform, gambar in (
             ("story", "ig", opsi.tes_story), ("threads", "threads", opsi.tes_threads),
-            ("facebook", "fb", opsi.tes_facebook)):
+            ("facebook", "fb", opsi.tes_facebook), ("fbstory", "fb", opsi.tes_fbstory)):
         if gambar:
             if platform not in apis:
                 sys.exit(f"Token {platform} belum diisi")
