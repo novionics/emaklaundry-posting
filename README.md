@@ -113,29 +113,45 @@ Tanda * = tanggal masih perkiraan (hijriah atau kalender sekolah), cek menjelang
 | Sen 22 | 10:00 | [feed/24-dipilah-dulu](media/feed/24-dipilah-dulu.jpg) | IG Feed, Facebook, Threads |
 | Sel 23 | 10:00 | [story/06-t4-alasan](media/story/06-t4-alasan.jpg) | IG Story, FB Story |
 | Rab 24 * | 07:00 | [hari-besar/17-ramadan-nuzulul-quran](media/hari-besar/17-ramadan-nuzulul-quran.jpg) | IG Story, FB Story, Facebook, Threads |
+| Rab 24 | 10:00 | [feed/29-ngabuburit-santai](media/feed/29-ngabuburit-santai.jpg) | IG Feed, Facebook, Threads |
 | Kam 25 | 10:00 | [story/07-t5-tanpa-repot](media/story/07-t5-tanpa-repot.jpg) | IG Story, FB Story |
+| Jum 26 | 10:00 | [feed/30-mukena-wangi-tarawih](media/feed/30-mukena-wangi-tarawih.jpg) | IG Feed, Facebook, Threads |
 | Sab 27 | 10:00 | [story/08-t6-segar-rapi](media/story/08-t6-segar-rapi.jpg) | IG Story, FB Story |
 
 ### Maret 2027
 
 | Tanggal | Jam | Gambar | Kanal |
 |---|---|---|---|
+| Sen 1 | 10:00 | [feed/31-sajadah-dan-karpet](media/feed/31-sajadah-dan-karpet.jpg) | IG Feed, Facebook, Threads |
 | Sen 1 * | 10:00 | [story/13-menjelang-lebaran](media/story/13-menjelang-lebaran.jpg) | IG Story, FB Story |
 | Sel 2 | 10:00 | [story/09-t7-antar-jemput](media/story/09-t7-antar-jemput.jpg) | IG Story, FB Story |
+| Rab 3 | 10:00 | [feed/32-baju-lebaran](media/feed/32-baju-lebaran.jpg) | IG Feed, Facebook, Threads |
 | Kam 4 | 10:00 | [story/10-t8-tim](media/story/10-t8-tim.jpg) | IG Story, FB Story |
+| Jum 5 | 10:00 | [feed/33-sibuk-bikin-kue](media/feed/33-sibuk-bikin-kue.jpg) | IG Feed, Facebook, Threads |
 | Sab 6 | 10:00 | [story/11-t9-siap-pakai](media/story/11-t9-siap-pakai.jpg) | IG Story, FB Story |
+| Sen 8 | 10:00 | [feed/34-ekspres-sebelum-lebaran](media/feed/34-ekspres-sebelum-lebaran.jpg) | IG Feed, Facebook, Threads |
 | Sel 9 | 10:00 | [story/02-poster](media/story/02-poster.jpg) | IG Story, FB Story |
 | Rab 10 * | 07:00 | [hari-besar/01-syawal-idulfitri](media/hari-besar/01-syawal-idulfitri.jpg) | IG Story, FB Story, Facebook, Threads |
+| Rab 10 | 10:00 | [feed/39-deterjen-ramah](media/feed/39-deterjen-ramah.jpg) | IG Feed, Facebook, Threads |
 | Kam 11 | 10:00 | [story/03-t1-notes](media/story/03-t1-notes.jpg) | IG Story, FB Story |
+| Jum 12 | 10:00 | [feed/35-habis-silaturahmi](media/feed/35-habis-silaturahmi.jpg) | IG Feed, Facebook, Threads |
 | Sab 13 | 10:00 | [story/04-t2-ekspres](media/story/04-t2-ekspres.jpg) | IG Story, FB Story |
+| Sen 15 | 10:00 | [feed/37-kemeja-hari-kerja](media/feed/37-kemeja-hari-kerja.jpg) | IG Feed, Facebook, Threads |
 | Sel 16 | 10:00 | [story/05-t3-hemat](media/story/05-t3-hemat.jpg) | IG Story, FB Story |
 | Sel 16 * | 10:00 | [story/14-pulang-mudik](media/story/14-pulang-mudik.jpg) | IG Story, FB Story |
+| Rab 17 | 10:00 | [feed/38-terlipat-rapi](media/feed/38-terlipat-rapi.jpg) | IG Feed, Facebook, Threads |
 | Kam 18 | 10:00 | [story/06-t4-alasan](media/story/06-t4-alasan.jpg) | IG Story, FB Story |
+| Jum 19 | 10:00 | [feed/36-sprei-bekas-tamu](media/feed/36-sprei-bekas-tamu.jpg) | IG Feed, Facebook, Threads |
 | Sab 20 | 10:00 | [story/07-t5-tanpa-repot](media/story/07-t5-tanpa-repot.jpg) | IG Story, FB Story |
+| Sen 22 | 10:00 | [feed/40-cek-kantong](media/feed/40-cek-kantong.jpg) | IG Feed, Facebook, Threads |
 | Sel 23 | 10:00 | [story/08-t6-segar-rapi](media/story/08-t6-segar-rapi.jpg) | IG Story, FB Story |
+| Rab 24 | 10:00 | [feed/41-kena-noda](media/feed/41-kena-noda.jpg) | IG Feed, Facebook, Threads |
 | Kam 25 | 10:00 | [story/09-t7-antar-jemput](media/story/09-t7-antar-jemput.jpg) | IG Story, FB Story |
+| Jum 26 | 10:00 | [feed/42-baju-baru-luntur](media/feed/42-baju-baru-luntur.jpg) | IG Feed, Facebook, Threads |
 | Sab 27 | 10:00 | [story/10-t8-tim](media/story/10-t8-tim.jpg) | IG Story, FB Story |
+| Sen 29 | 10:00 | [feed/43-baju-keringat](media/feed/43-baju-keringat.jpg) | IG Feed, Facebook, Threads |
 | Sel 30 | 10:00 | [story/11-t9-siap-pakai](media/story/11-t9-siap-pakai.jpg) | IG Story, FB Story |
+| Rab 31 | 10:00 | [feed/44-handuk-lembap](media/feed/44-handuk-lembap.jpg) | IG Feed, Facebook, Threads |
 
 ### April 2027
 
