@@ -43,5 +43,20 @@
   "status": "terbit",
   "pada": "2026-12-29 10:00",
   "keterangan": "18158747290547052"
+ },
+ "2026-12-30 10:00|facebook|media/feed/02-banyak-waktu.jpg": {
+  "status": "terbit",
+  "pada": "2026-12-30 10:00",
+  "keterangan": "2773846759297884_2107372857193927"
+ },
+ "2026-12-30 10:00|feed|media/feed/02-banyak-waktu.jpg": {
+  "status": "terbit",
+  "pada": "2026-12-30 10:00",
+  "keterangan": "18118641302178637"
+ },
+ "2026-12-30 10:00|threads|media/feed/02-banyak-waktu.jpg": {
+  "status": "terbit",
+  "pada": "2026-12-30 10:00",
+  "keterangan": "18203854465393313"
  }
 }
