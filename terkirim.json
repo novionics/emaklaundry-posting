@@ -118,5 +118,15 @@
   "status": "terbit",
   "pada": "2027-01-01 10:00",
   "keterangan": "17949559950392380"
+ },
+ "2027-01-02 10:00|story|media/story/04-t2-ekspres.jpg": {
+  "status": "terbit",
+  "pada": "2027-01-02 10:00",
+  "keterangan": "17918762133580275"
+ },
+ "2027-01-02 10:00|fbstory|media/story/04-t2-ekspres.jpg": {
+  "status": "terbit",
+  "pada": "2027-01-02 10:00",
+  "keterangan": "1165628472953231"
  }
 }
